@@ -11,7 +11,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.launch
 
 /** Keeps the process alive while downloads run. Stops itself when everything is finished. */
@@ -24,7 +23,7 @@ class DownloadService : Service() {
         startForeground(NID, build(1, 0))
         scope.coroutineContext.cancelChildren()
         scope.launch {
-            Repo.items.conflate().collect { list ->
+            Repo.items.collect { list ->
                 val active = list.filter { it.status == Status.QUEUED || it.status == Status.RUNNING }
                 if (active.isEmpty()) {
                     stopForeground(STOP_FOREGROUND_REMOVE)

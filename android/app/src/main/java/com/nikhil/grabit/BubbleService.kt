@@ -89,7 +89,7 @@ class BubbleService : Service() {
                     MotionEvent.ACTION_DOWN -> {
                         sx = e.rawX; sy = e.rawY; ox = lp.x; oy = lp.y
                         moved = false; long = false
-                        v.pressed = true; v.invalidate()
+                        v.isPressed = true; v.invalidate()
                         handler.postDelayed(longRun, 650)
                     }
                     MotionEvent.ACTION_MOVE -> {
@@ -102,7 +102,7 @@ class BubbleService : Service() {
                     }
                     MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                         handler.removeCallbacks(longRun)
-                        v.pressed = false; v.invalidate()
+                        v.isPressed = false; v.invalidate()
                         if (moved) {
                             lp.x = if (lp.x + size / 2 < dm.widthPixels / 2) 0 else dm.widthPixels - size
                             try { wm.updateViewLayout(v, lp) } catch (_: Throwable) { }

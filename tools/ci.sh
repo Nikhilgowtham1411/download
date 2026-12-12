@@ -14,4 +14,4 @@ for i in $(seq 1 50); do
   sleep 15
 done
 echo "RUN $ID: $S"
-case "$S" in *success*) ;; *) gh run view $ID --repo Nikhilgowtham1411/download --log-failed 2>&1 | grep -E "^build.*(e: |error:|FAILED|What went wrong|Could not|> |Caused by|Execution failed)" | sed 's/^build\t[^\t]*\t[0-9TZ:.-]* //' | head -${2:-40};; esac
+case "$S" in *success*) ;; *) gh run view $ID --repo Nikhilgowtham1411/download --log-failed 2>&1 | grep -E "e: |What went wrong|Execution failed|error:|FAILURE" | sed 's/^build\t[^\t]*\t[0-9TZ:.-]* //' | head -${2:-40};; esac
