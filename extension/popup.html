@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body{margin:0;width:340px;background:#0e0f13;color:#edeff3;font:14px system-ui,sans-serif}
+  header{padding:14px 16px;font-weight:800;font-size:18px;color:#00e5a0}
+  .sub{padding:0 16px 10px;color:#9aa0ac;font-size:12px}
+  button{cursor:pointer;border:0;border-radius:10px;font:inherit}
+  #page{display:block;margin:0 16px 10px;width:calc(100% - 32px);padding:11px;background:#00e5a0;color:#000;font-weight:700}
+  .row{display:flex;align-items:center;gap:8px;margin:0 16px 6px;padding:9px 10px;background:#22252d;border-radius:10px}
+  .row .t{flex:1;min-width:0}
+  .row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+  .row .m{font-size:11px;color:#9aa0ac}
+  .row button{background:#0095ff;color:#fff;padding:6px 10px;font-weight:600}
+  .empty{padding:6px 16px 16px;color:#9aa0ac;font-size:12px}
+</style></head>
+<body>
+<header>GrabIt</header>
+<div class="sub">Every video/photo on a page also gets a floating ⬇ button.</div>
+<button id="page">Download this page's video / photo</button>
+<div id="list"></div>
+<script src="popup.js"></script>
+</body></html>

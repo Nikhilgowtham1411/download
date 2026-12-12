@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">GrabIt</string>
+    <string name="acc_desc">Reads only the web address shown in your browser so the floating button knows which page to download. Nothing is sent anywhere.</string>
+</resources>

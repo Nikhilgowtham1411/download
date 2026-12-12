@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>GrabIt – stream download</title>
+<style>
+  body{margin:0;background:#0e0f13;color:#edeff3;font:15px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}
+  .c{width:420px;max-width:92vw;text-align:center}
+  h1{color:#00e5a0;margin:0 0 6px}
+  .bar{height:10px;background:#22252d;border-radius:6px;overflow:hidden;margin:18px 0 8px}
+  #f{height:100%;width:0;background:linear-gradient(90deg,#00e5a0,#0095ff)}
+  #s{color:#9aa0ac;font-size:13px;word-break:break-all}
+</style></head>
+<body><div class="c"><h1>GrabIt</h1><div>Downloading stream…</div>
+<div class="bar"><div id="f"></div></div><div id="s">Starting…</div></div>
+<script src="hls.js"></script></body></html>
