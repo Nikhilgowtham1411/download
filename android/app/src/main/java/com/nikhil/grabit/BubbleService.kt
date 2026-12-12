@@ -37,6 +37,7 @@ class BubbleService : Service() {
         wm = getSystemService(WINDOW_SERVICE) as WindowManager
         addBubble()
         running.value = true
+        ticker.run()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -45,6 +46,7 @@ class BubbleService : Service() {
     }
 
     override fun onDestroy() {
+        Handler(Looper.getMainLooper()).removeCallbacks(ticker)
         running.value = false
         try { bubble?.let { wm.removeView(it) } } catch (_: Throwable) { }
         bubble = null
@@ -119,8 +121,28 @@ class BubbleService : Service() {
     }
 
     private fun grab() {
-        startActivity(Intent(this, GrabActivity::class.java)
+        val svc = UrlWatcherService.instance
+        if (svc != null && UrlWatcherService.inSocialApp()) {
+            toast("Finding link…")
+            svc.autoCopyLink { ok ->
+                if (!ok) toast("Couldn't find the Share button here — open the video/post first")
+                else startGrab(true)
+            }
+        } else startGrab(false)
+    }
+
+    private fun startGrab(auto: Boolean) {
+        startActivity(Intent(this, GrabActivity::class.java).putExtra("auto", auto)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS))
+    }
+
+    private val ticker = object : Runnable {
+        override fun run() {
+            val ready = UrlWatcherService.instance != null &&
+                (UrlWatcherService.inSocialApp() || UrlWatcherService.recentBrowserUrl() != null)
+            bubble?.setReady(ready)
+            Handler(Looper.getMainLooper()).postDelayed(this, 700)
+        }
     }
 
     private fun openApp() {
@@ -140,6 +162,10 @@ private class BubbleView(ctx: Context) : View(ctx) {
         color = 0xFFFFFFFF.toInt(); style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
     }
     private val path = Path()
+    private var ready = false
+    private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt(); style = Paint.Style.STROKE }
+
+    fun setReady(r: Boolean) { if (r != ready) { ready = r; invalidate() } }
 
     init { setLayerType(LAYER_TYPE_SOFTWARE, null) }
 
@@ -158,5 +184,6 @@ private class BubbleView(ctx: Context) : View(ctx) {
         path.moveTo(cx - s * 0.75f, cy - s * 0.2f); path.lineTo(cx, cy + s * 0.6f); path.lineTo(cx + s * 0.75f, cy - s * 0.2f)
         path.moveTo(cx - s * 0.85f, cy + s * 1.05f); path.lineTo(cx + s * 0.85f, cy + s * 1.05f)
         c.drawPath(path, stroke)
+        if (ready) { ring.strokeWidth = 2.5f * d; c.drawCircle(w / 2, h / 2, w / 2 - 2 * d, ring) }
     }
 }

@@ -149,6 +149,18 @@ fun HomeScreen() {
 
         Card(colors = CardDefaults.cardColors(containerColor = CardBg), shape = RoundedCornerShape(20.dp)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Auto-detect " + if (accOk) "✓ ON" else "(turn on once)", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = if (accOk) Mint else Color.White)
+                Text("Open a reel / post / video in Instagram, X, YouTube, Facebook, TikTok, Reddit… The ⬇ bubble gets a white ring. " +
+                    "Tap it — GrabIt presses Share → Copy link by itself and downloads. No copy-paste. " +
+                    "Also reads the address bar of Chrome / Brave / Firefox.", color = Muted, fontSize = 13.sp)
+                OutlinedButton(onClick = {
+                    ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }) { Text(if (accOk) "Enabled (manage)" else "Enable: Accessibility → GrabIt → ON") }
+            }
+        }
+
+        Card(colors = CardDefaults.cardColors(containerColor = CardBg), shape = RoundedCornerShape(20.dp)) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Floating ⬇ button", fontWeight = FontWeight.Bold, fontSize = 18.sp)
@@ -168,8 +180,7 @@ fun HomeScreen() {
                     )
                 }
                 if (!overlayOk) Text("Allow “Display over other apps” when asked, then switch it on again.", color = Color(0xFFFFC857), fontSize = 13.sp)
-                Text("In Instagram / X / YouTube / any app: Share → Copy link, then tap the ⬇ bubble. " +
-                    "Or Share → GrabIt directly.", color = Muted, fontSize = 13.sp)
+                Text("Tap the bubble over any video. (Without Auto-detect: copy the link first, or Share → GrabIt.)", color = Muted, fontSize = 13.sp)
             }
         }
 
@@ -206,16 +217,6 @@ fun HomeScreen() {
             }
         }
 
-        Card(colors = CardDefaults.cardColors(containerColor = CardBg), shape = RoundedCornerShape(20.dp)) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Optional: auto-detect browser page", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                Text("Lets the ⬇ button read the address bar of Chrome / Brave / Firefox so you don't need to copy the link. " +
-                    "Only the address text is read.", color = Muted, fontSize = 13.sp)
-                OutlinedButton(onClick = {
-                    ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                }) { Text(if (accOk) "Enabled ✓ (manage)" else "Enable in Accessibility settings") }
-            }
-        }
         Spacer(Modifier.height(8.dp))
     }
 }

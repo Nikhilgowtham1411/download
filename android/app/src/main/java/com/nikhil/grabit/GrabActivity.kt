@@ -43,6 +43,7 @@ class GrabActivity : Activity() {
         val acc = UrlWatcherService.recentBrowserUrl()?.takeIf { !isPartialUrl(it) }
 
         val chosen = when {
+            intent.getBooleanExtra("auto", false) && clip != null -> clip
             clip != null && clip != last -> clip      // freshly copied link wins
             acc != null -> acc                        // otherwise the page open in the browser
             else -> clip
